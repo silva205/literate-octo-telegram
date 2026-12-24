@@ -57,7 +57,7 @@ input{box-sizing:border-box;width:100%;margin-bottom:10px;padding:14px;border:3p
 #ranking li:nth-child(3)::before{background:#ee8c37;color:var(--n)}
 #ranking li b{margin-left:auto;font:400 20px Anton,sans-serif}
 #ranking:empty::after{content:'Nenhuma conta ainda.'}
-#bTela{position:absolute;right:14px;top:55%;z-index:2;font-size:12px;padding:4px 8px}
+#bTela{position:absolute;right:14px;top:48%;z-index:2;font-size:12px;padding:4px 8px}
 #reviver{position:fixed;left:24px;right:24px;top:28%;max-width:380px;margin:auto;z-index:6;background:var(--c);border:3px solid var(--n);border-radius:24px;padding:16px;text-align:center;color:#fff}
 #reviver h2{margin:0 0 6px;font:400 34px Anton,sans-serif;color:var(--a)}
 #reviver button{display:block;width:100%;margin-top:12px}
@@ -118,11 +118,29 @@ body.menu #teclado{display:none}
 #cSkins>[hidden]{display:none!important}
 #tskins .base>*{flex-shrink:0}
 #tskins .base{max-height:58vh}
+#pts{display:none}
+#pausar{width:58px;height:58px;padding:0;background:var(--a);color:var(--n);display:flex;align-items:center;justify-content:center}
+#pausar svg{width:30px;height:30px;fill:currentColor}
+#pausaBox{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:#0b1030aa}
+.cartaz{width:min(82vw,340px);background:var(--c);border:4px solid var(--n);border-radius:28px;box-shadow:0 10px 0 var(--n);padding:20px;text-align:center;color:#fff}
+.cartaz h2{margin:0;font:400 40px Anton,sans-serif;color:var(--a);text-shadow:0 4px 0 var(--n)}
+.cartaz button{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;margin-top:14px;font-size:26px;padding:12px}
+.cartaz svg{width:26px;height:26px;fill:currentColor}
+#ficar{background:#93e070;color:var(--n)}#sair{background:#e84483}
+#contagem{position:fixed;inset:0;z-index:21;display:flex;align-items:center;justify-content:center;font:400 170px Anton,sans-serif;color:var(--a);text-shadow:0 8px 0 var(--n),0 0 30px #000}
+#cron,#cAmostra{display:inline-block;min-width:4.2em;padding:.15em .45em;text-align:center;line-height:1.3;white-space:nowrap;background-repeat:no-repeat;text-shadow:0 2px 4px #000,0 0 3px #000}
+#cron{position:fixed;z-index:4}
+#cPrev{position:relative;height:150px;border:3px solid var(--n);border-radius:14px;background:linear-gradient(#5aa0d8,#e8a860);overflow:hidden;margin-bottom:10px}
+#cAmostra{position:absolute;background-color:#0007;border-radius:12px;font-family:Anton,sans-serif}
+.cr input[type=range]{padding:0;margin:4px 0 12px;background:transparent;accent-color:var(--a)}
+#pausar{top:calc(env(safe-area-inset-top,0px) + 4px)!important;right:10px!important;transform-origin:top right}
 </style>
 </head>
 <body>
 <div id="placar"><span id="pts">0 m</span><span id="cron">0:00.0</span><span id="frutas">Moedas: 0</span><span id="modoTreinoHUD" hidden>TREINO</span></div>
-<button id="pausar" hidden>Pausa</button>
+<button id="pausar" aria-label="Pausar" hidden><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+<div id="pausaBox" hidden><div class="cartaz"><h2><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg> Pausado</h2><p>Quer sair da partida?</p><button id="ficar"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg> Permanecer</button><button id="sair"><svg viewBox="0 0 24 24"><path d="M4 3h10v4h-2V5H6v14h6v-2h2v4H4zM16 7l5 5-5 5v-3H9v-4h7z"/></svg> Sair</button></div></div>
+<div id="contagem" hidden></div>
 
 <button id="bBurst" hidden></button>
 <div id="teclado" class="pad"><button data-m="c"></button><button data-m="e"></button><button data-m="b"></button><button data-m="d"></button></div>
@@ -134,7 +152,7 @@ body.menu #teclado{display:none}
 <button id="bTela">⛶<br>Tela cheia</button>
 <h1>Endless<br>Runner<span>Challenge</span></h1>
 <div id="msg"><b id="titulo"></b><div id="texto"></div></div>
-<div class="base"><button data-t="tcfg" id="bCfg">⚙<br>Ajustes</button><div id="pill"></div><button id="jogar">Jogar</button><button id="treinar" style="background:#8fe36f;color:#101b35">🎯 Treino</button>
+<div class="base"><button data-t="tcfg" id="bCfg">⚙<br>Ajustes</button><div id="pill"></div><button id="jogar">Jogar</button><button id="treinar" style="background:#8fe36f;color:#101b35">🎯 Treino</button><button id="semmoeda" style="background:#2a0f45;color:#fff;border-color:#c04bff">🖐 No Coin</button>
 <div class="quatro">
 <button data-t="tskins" style="background:#e84483"><svg viewBox="0 0 24 24"><path d="M8 4 3 7l2 4 2-1v10h10V10l2 1 2-4-5-3c-1 3-7 3-8 0z"/></svg>Skins</button>
 <button data-t="tmapas" style="background:#62d0ec;color:#0b1030"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>Mapas</button>
@@ -152,6 +170,12 @@ body.menu #teclado{display:none}
 <div class="op"><button id="mOrig">Moeda original</button></div><div id="mMsg" role="status"></div></div>
 <div class="caixa"><h3>Tela esticada</h3><div class="op"><button id="esticar">Desligada</button></div></div>
 <div class="caixa"><h3>Saturação (%)</h3><div id="sat" class="op"><button>50</button><button>100</button><button>150</button><button>200</button></div></div>
+<div class="caixa cr"><h3>Personalizar cronômetro</h3><div id="cPrev"><span id="cAmostra">0:26.02</span></div>
+<div class="linha">Cor do número<input type="color" id="cCor"></div>
+Tamanho<input type="range" data-r="tam" min="16" max="72">Posição horizontal<input type="range" data-r="x" min="0" max="100">Posição vertical<input type="range" data-r="y" min="0" max="100">
+Foto de fundo<div class="op"><button id="cGal">🖼 Galeria</button><button id="cArq">📁 Arquivos</button><button id="cTira">Tirar foto</button></div>
+<input type="file" id="ciGal" accept="image/*" hidden><input type="file" id="ciArq" accept=".png,.jpg,.jpeg,.webp,.gif,.bmp" hidden>
+<div id="cAjuste" hidden>Zoom da foto<input type="range" data-r="fz" min="100" max="400">Mover a foto para os lados<input type="range" data-r="fx" min="0" max="100">Mover a foto para cima e baixo<input type="range" data-r="fy" min="0" max="100"></div><div id="cMsg" role="status"></div></div>
 <div class="caixa"><h3>Cronômetro</h3>Cor<div class="op" data-k="cor"><button data-v="#ffffff">Branco</button><button data-v="#ffd23a">Amarelo</button><button data-v="#4ff0ff">Ciano</button><button data-v="#ff6bc1">Rosa</button></div>Tamanho<div class="op" data-k="tam"><button data-v="18">Pequeno</button><button data-v="24">Médio</button><button data-v="34">Grande</button></div>Formato<div class="op" data-k="fmt"><button data-v="d">0:00.0</button><button data-v="m">00:00:000</button><button data-v="s">Segundos</button></div>Mostrar<div class="op" data-k="ver"><button data-v="1">Sim</button><button data-v="0">Não</button></div></div><div class="caixa"><h3><svg width="30" height="20" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="1" width="22" height="14" rx="3"/><path d="M5 5h1M9 5h1M14 5h1M18 5h1M6 11h12"/></svg> Teclas (PC)</h3><div class="op"><button id="kOn"></button><button id="kSet"></button></div><div id="kLista"></div><div class="op"><button id="kPad">Restaurar padrão</button></div></div>
 <div class="caixa"><h3>🎮 Teclas na tela</h3><div id="previa" class="pad"><button data-m="c"></button><button data-m="e"></button><button data-m="b"></button><button data-m="d"></button></div>
 Mostrar<div class="op" data-p="ver"><button data-v="1">Sim</button><button data-v="0">Não</button></div>Símbolo<div class="op" data-p="simb"><button data-v="l">Letras</button><button data-v="s">Setas</button></div>Tamanho<div class="op" data-p="tam"><button data-v="42">P</button><button data-v="54">M</button><button data-v="66">G</button><button data-v="78">GG</button></div>Transparência<div class="op" data-p="op"><button data-v="1">Nenhuma</button><button data-v="0.7">Média</button><button data-v="0.4">Alta</button></div>Formato<div class="op" data-p="raio"><button data-v="22">Quadrada</button><button data-v="50">Redonda</button></div>Posição<div class="op" data-p="pos"><button data-v="e">Esquerda</button><button data-v="c">Centro</button><button data-v="d">Direita</button></div><div class="linha">Cor da tecla<input type="color" data-c="fundo"></div><div class="linha">Cor da seta ou letra<input type="color" data-c="letra"></div><div class="linha">Cor ao apertar<input type="color" data-c="aperto"></div><div class="op"><button id="pPad">Restaurar visual</button></div></div></section>
@@ -376,6 +400,9 @@ function criar(tipo,f,z){
   if(tipo=='cavalete'){for(const y of[.45,.75])peca(g,caixa(1.7,.18,.12),0xff7a1a,0,y,0);for(const x of[-.7,.7])for(const d of[-1,1])peca(g,caixa(.1,.9,.1),0xeeeeee,x,.42,d*.2).rotation.x=-d*.45;for(const x of[-.5,0,.5])peca(g,caixa(.16,.19,.13),0xffffff,x,.75,0)}
   if(tipo=='tubo'){peca(g,cil(.34,.34,1.9),0x3f8f7a,0,1.55,0).rotation.z=Math.PI/2;for(const x of[-.55,.55])peca(g,cil(.4,.4,.14),0xffc51a,x,1.55,0).rotation.z=Math.PI/2;for(const x of[-.95,.95])peca(g,caixa(.14,2,.14),0x555b66,x,1,0)}
   if(tipo=='conteiner'){const c=[0x2b6cb0,0xc0392b,0x2e8b57][Math.random()*3|0];peca(g,caixa(1.7,2.1,3.2),c,0,1.05,0);for(let k=-3;k<=3;k++)for(const x of[-.87,.87])peca(g,caixa(.05,1.9,.14),0xdddddd,x,1.05,k*.45);for(const x of[-.4,.4])peca(g,caixa(.06,1.8,.05),0x222222,x,1.05,1.62)}
+  if(tipo=='barris'){for(const x of[-.55,0,.55]){peca(g,cil(.27,.27,.8),x?0x1f6fb2:0xd83a2e,x,.4,0);for(const h of[.15,.65])peca(g,cil(.285,.285,.07),0xd9dde4,x,h,0)}}
+  if(tipo=='pneus'){for(const [x,n] of[[-.45,3],[.45,2]])for(let k=0;k<n;k++){const t=peca(g,new THREE.TorusGeometry(.3,.13,10,22),0x1c1c22,x,.13+k*.26,0);t.rotation.x=Math.PI/2}peca(g,caixa(1.8,.07,.2),0xffc51a,0,.84,0)}
+  if(tipo=='portico'){for(const x of[-.95,.95])peca(g,cil(.1,.1,2.3),0x8a5a30,x,1.15,0);peca(g,caixa(2.1,.55,.3),0x7b3fb5,0,1.62,0);for(let k=-3;k<=3;k++)peca(g,new THREE.ConeGeometry(.11,.22,4),0xffd23a,k*.27,1.24,0).rotation.x=Math.PI}
   const escada=tipo=='trem'&&Math.random()<.35;
   if(escada){
     for(let k=0;k<7;k++){const z=6.3-k*.45;peca(g,caixa(1.3,.09,.3),0xffd23a,0,1.85*(6.5-z)/3,z)}
@@ -405,14 +432,14 @@ function fileira(z){
   const ordem=[-1,0,1].sort(()=>Math.random()-.5);
   const nivel=1+Math.floor(dist/300);
   if(!passoR&&Math.random()<Math.min(.5,.15+nivel*.07)){passoR=5;reserva=ordem[0]}
-  let n=Math.random()<.6+nivel*.1?2:1;
+  let n=Math.random()<.75+nivel*.08?2:1;
   if(passoR){
     ordem.sort((a,b)=>(a==reserva)-(b==reserva));n=1;
     if(passoR==3)criar('movel',reserva,z);
     passoR--;
   }
   for(let i=0;i<n;i++){
-    const tipos=['tronco','cipo','trem','trem','barreira','caixas','placa','muro','cavalete','tubo','conteiner','cones','tunel','vagao',...(nivel>2?['rolo','rolo']:[])];
+    const tipos=['tronco','cipo','trem','trem','barreira','caixas','placa','muro','cavalete','tubo','conteiner','cones','tunel','vagao','barris','pneus','portico',...(nivel>2?['rolo','rolo']:[])];
     criar(tipos[Math.random()*tipos.length|0],ordem[i],z);
   }
   for(let i=0;i<4;i++)criar('acai',ordem[2],z+3-i*1.6);
@@ -429,7 +456,7 @@ function comecar(){
   $('modoTreinoHUD').hidden=!treinoAtivo;
   if(treinoAtivo){$('titulo').textContent='Modo Treino';$('texto').textContent='Pratique trocar de pista, pular e deslizar. Colisões não encerram o treino.';}
   capi.position.x=0;vx=0;
-  for(let z=-32;z>-78;z-=22)fileira(z);if(treinoAtivo)fileira(-10);
+  for(let z=-32;z>-78;z-=(treinoAtivo?22:29))fileira(z);if(treinoAtivo)fileira(-10);
   $('tela').hidden=true;
 }
 let faixaAnt=0,raspou=0;
@@ -455,7 +482,7 @@ addEventListener('keydown',e=>{
   if(!a&&k==' ')a='c';
   if(!a)return;
   e.preventDefault();if(document.activeElement)document.activeElement.blur();
-  if(a=='pause'){if(vivo&&!pausa)$('pausar').click();else if(pausa&&!esperando)$('jogar').click()}
+  if(a=='pause'){if(vivo&&!pausa)$('pausar').click();else if(!$('pausaBox').hidden)$('ficar').click()}
   else if(a=='tela')$('bTela').click();
   else mover(a);
 });
@@ -477,17 +504,45 @@ function ler(k){try{return +localStorage.getItem(k)||0}catch(e){return 0}}
 function recordes(){$('recD').textContent=ler('recorde')+' m';$('recT').textContent=tempo(ler('recordeTempo'))}
 recordes();
 $('jogar').onclick=()=>{
-  treinoAtivo=false;$('modoTreinoHUD').hidden=true;
+  treinoAtivo=false;noCoin=false;$('modoTreinoHUD').hidden=true;
   if(!pausa)return comecar();
   pausa=false;$('tela').hidden=true;$('pausar').hidden=false;
 };
-$('treinar').onclick=()=>{treinoAtivo=true;comecar();};
+$('treinar').onclick=()=>{noCoin=false;treinoAtivo=true;comecar();};
 let contas={},eu='',pegou=false;
 try{contas=JSON.parse(localStorage.getItem('contas'))||{};eu=localStorage.getItem('eu')||''}catch(e){}
 if(!Object.hasOwn(contas,eu))eu='';
 function gravar(){try{localStorage.setItem('contas',JSON.stringify(contas));localStorage.setItem('eu',eu)}catch(e){}}
 const codigo=s=>{let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return h};
-let treinoAtivo=false;
+let treinoAtivo=false,noCoin=false,agarrado=null,relogioPausa=0;
+const maos=new THREE.Group();maos.visible=false;cena.add(maos);
+const breuMao=new THREE.MeshLambertMaterial({color:0x07050b,emissive:0x16062a});
+const poca=new THREE.Mesh(new THREE.CircleGeometry(1.15,32),new THREE.MeshBasicMaterial({color:0x08030f,transparent:true,opacity:.85}));
+poca.rotation.x=-Math.PI/2;poca.position.y=.04;maos.add(poca);
+const dedos=[...Array(7)].map((_,i)=>{
+  const a=i/7*Math.PI*2,h=new THREE.Group(),p=new THREE.Group();h.position.set(Math.cos(a)*.75,0,Math.sin(a)*.6);h.rotation.y=Math.atan2(-Math.cos(a),-Math.sin(a));h.add(p);maos.add(h);
+  const peca2=(geo,x,y,z,rz)=>{const m=new THREE.Mesh(geo,breuMao);m.position.set(x,y,z);m.rotation.z=rz||0;p.add(m);return m};
+  peca2(new THREE.CylinderGeometry(.07,.12,1,10),0,.5,0);peca2(new THREE.SphereGeometry(.13,14,10),0,1.05,0).scale.set(1.1,1,.55);
+  for(let k=0;k<4;k++)peca2(new THREE.CylinderGeometry(.012,.032,.28,8),(k-1.5)*.07,1.25,.02,(1.5-k)*.14);
+  peca2(new THREE.CylinderGeometry(.015,.035,.2,8),.17,1.08,.02,-1);
+  return p;
+});
+function agarrar(){
+  if(agarrado!==null)return;
+  agarrado=0;pausa=true;capi.visible=true;trilha.forEach(s=>s.visible=false);$('pausar').hidden=true;maos.position.x=capi.position.x;maos.userData.y=capi.position.y;maos.visible=true;bip(90,1.2);
+}
+function animarMaos(dt){
+  if(agarrado===null)return;
+  agarrado+=dt;const t=agarrado,sobe=Math.min(1,t/.5),fecha=Math.max(0,Math.min(1,(t-.35)/.45)),puxa=Math.max(0,(t-.95)/.7);
+  dedos.forEach((p,i)=>{p.position.y=-1.4+1.4*sobe-1.7*puxa;p.rotation.x=.12+.5*fecha+Math.sin(t*14+i)*.04});
+  capi.position.y=maos.userData.y*(1-fecha)-1.8*puxa;
+  if(t<1.75)return;
+  agarrado=null;maos.visible=false;turbo=0;inv=0;prancha=0;escudo=false;esperando=false;pausa=false;noCoin=false;faixaAnt=faixa;
+  porMoeda=true;fim();porMoeda=false;
+  $('titulo').textContent='As mãos te pegaram!';$('texto').textContent='Você pegou uma moeda no modo No Coin.';abre('inicio');
+  $('titulo').textContent='As mãos te pegaram!';$('texto').textContent='Você pegou uma moeda no modo No Coin.';
+}
+function pararContagem(){clearInterval(relogioPausa);relogioPausa=0;$('contagem').hidden=true}
 let trapaca=false,porMoeda=false;
 function mostrarConta(){
   $('entrar').hidden=!!eu;$('logado').hidden=!eu;$('ola').textContent='Jogando como '+eu;
@@ -505,7 +560,7 @@ function acessar(novo){
   if(novo)contas[n]={s:codigo(s),t:0};
   eu=n;$('senha').value='';gravar();mostrarConta();
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&vivo&&!pausa)$('pausar').click()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&vivo&&agarrado===null&&(!pausa||relogioPausa))$('pausar').click()});
 $('senha').onkeydown=e=>{if(e.key=='Enter')acessar(false)};
 $('chave').onclick=()=>$('cofre').hidden=!$('cofre').hidden;
 let livres={};
@@ -539,11 +594,20 @@ function voltar(){
 }
 mostrarConta();
 $('pausar').onclick=()=>{
-  $('conta').hidden=true;capi.visible=true;pausa=true;$('tela').hidden=false;$('pausar').hidden=true;
-  $('titulo').textContent='Pausado';$('jogar').textContent='Continuar';
+  pararContagem();capi.visible=true;pausa=true;$('pausaBox').hidden=false;$('pausar').hidden=true;
+};
+$('semmoeda').onclick=()=>{treinoAtivo=false;noCoin=true;comecar()};
+$('ficar').onclick=()=>{
+  $('pausaBox').hidden=true;let n=3;const c=$('contagem');c.textContent=n;c.hidden=false;bip(520,.12);
+  relogioPausa=setInterval(()=>{if(--n>0){c.textContent=n;bip(520,.12);return}pararContagem();pausa=false;$('pausar').hidden=false;bip(880,.2)},1000);
+};
+$('sair').onclick=()=>{
+  pararContagem();$('pausaBox').hidden=true;vivo=false;pausa=false;treinoAtivo=false;noCoin=false;turbo=0;
+  $('modoTreinoHUD').hidden=true;$('pausar').hidden=true;$('tela').hidden=false;$('jogar').textContent='Jogar';abre('inicio');
 };
 
 function fim(){
+  if(agarrado!==null)return;
   if(turbo>0||inv>0||esperando)return;
   if(faixaAnt!=faixa&&Math.abs(capi.position.x-faixa*2)>.35&&performance.now()-raspou>3000){raspou=performance.now();faixa=faixaAnt;inv=.7;ficarZonzo();bip(180,.15);return}
   if(prancha>0){prancha=0;inv=1.5;ficarZonzo();bip(150,.35);return}
@@ -1503,7 +1567,7 @@ const relogio=new THREE.Clock();let t=0;
     inv=Math.max(0,inv-dt);capi.visible=true;
     burstT=Math.max(0,burstT-dt);lento=Math.max(0,lento-dt);ima=Math.max(0,ima-dt);dobro=Math.max(0,dobro-dt);tenis=Math.max(0,tenis-dt);if(frutas>=meta){meta+=30;bursts++;burstT=8;bip(1200,.3)}prancha=Math.max(0,prancha-dt);if(turbo>0){turbo-=dt;if(turbo<=0){turbo=0;inv=1.5}}const passo=vel*dt*(lento?.6:1)*(turbo?2.2:1);if(window.andarTrilhos)andarTrilhos(passo);dist+=passo;prox+=passo;
     marcadoresPistas.position.z=(dist%5.2);
-    const vao=treinoAtivo?22:Math.max(vel*.75,22+Math.max(0,vel-20)*.4);
+    const vao=treinoAtivo?22:Math.max(vel*.88,29+Math.max(0,vel-20)*.45);
     if(prox>=vao){prox-=vao;fileira(-69-prox)}
     vx+=((faixa*2-capi.position.x)*240-vx*29)*dt;capi.position.x+=vx*dt;
     espera=Math.max(0,espera-dt);
@@ -1557,9 +1621,9 @@ const relogio=new THREE.Clock();let t=0;
       }else if(o.tipo=='tronco'){
         if(Math.abs(z)<2&&Math.abs(capi.position.x-o.f*2)<.65){if(y>.05||vy>0)chao=.85;else fim()}
       }else if(z>-.45&&antes<.45&&Math.abs(capi.position.x-o.f*2)<.65){
-        if(o.tipo=='dobro'){dobro=10;sai=true;bip(820,.2)}else if(o.tipo=='tenis'){tenis=10;sai=true;bip(600,.2)}else if(o.tipo=='turbo'){turbo=5;sai=true;bip(880,.4)}else if(o.tipo=='prancha'){estoque++;sai=true;bip(560,.2)}else if(o.tipo=='escudo'){escudo=true;sai=true;bip(660,.2)}else if(o.tipo=='lento'){lento=6;sai=true;bip(440,.3)}else if(o.tipo=='acai'){if(y<.35){frutas+=dobro>0?2:1;sai=true;parado=true;bip(990,.15)}}
-        else if((o.tipo=='cipo'||o.tipo=='placa'||o.tipo=='tubo'||o.tipo=='tunel')&&y<1.75&&(!abaixado||y>.6))fim();
-        else if((o.tipo=='serra'||o.tipo=='rolo'||o.tipo=='muro'||o.tipo=='cavalete'||o.tipo=='cones')&&y<.55)fim();
+        if(o.tipo=='dobro'){dobro=10;sai=true;bip(820,.2)}else if(o.tipo=='tenis'){tenis=10;sai=true;bip(600,.2)}else if(o.tipo=='turbo'){turbo=5;sai=true;bip(880,.4)}else if(o.tipo=='prancha'){estoque++;sai=true;bip(560,.2)}else if(o.tipo=='escudo'){escudo=true;sai=true;bip(660,.2)}else if(o.tipo=='lento'){lento=6;sai=true;bip(440,.3)}else if(o.tipo=='acai'){if(y<.35){frutas+=dobro>0?2:1;sai=true;parado=true;bip(990,.15);if(noCoin)agarrar()}}
+        else if((o.tipo=='cipo'||o.tipo=='placa'||o.tipo=='tubo'||o.tipo=='tunel'||o.tipo=='portico')&&y<1.75&&(!abaixado||y>.6))fim();
+        else if((o.tipo=='serra'||o.tipo=='rolo'||o.tipo=='muro'||o.tipo=='cavalete'||o.tipo=='cones'||o.tipo=='barris'||o.tipo=='pneus')&&y<.55)fim();
         
       }
       if(o.tipo=='acai'&&itens.some(q=>(q.tipo=='trem'||q.tipo=='movel')&&q.f==o.f&&(Math.abs(q.g.position.z-z)<3.8||q.escada&&z>q.g.position.z&&z-q.g.position.z<6.6)))sai=true;
@@ -1567,7 +1631,7 @@ const relogio=new THREE.Clock();let t=0;
     }
     if(pegou){pegou=false;if(vivo)voltar()}
     $('pts').textContent=(dist|0)+' m';
-    $('frutas').textContent='Nv '+(1+(dist/300|0))+' · Moedas: '+frutas+(escudo?' 🛡':'')+(lento?' ⏳':'')+(dobro>0?' 2x '+Math.ceil(dobro):'')+(tenis>0?' 👟'+Math.ceil(tenis):'')+' · Missão: '+frutas+'/'+meta;
+    $('frutas').textContent='Nv '+(1+(dist/300|0))+' · Moedas: '+frutas+(escudo?' 🛡':'')+(lento?' ⏳':'')+(dobro>0?' 2x '+Math.ceil(dobro):'')+(tenis>0?' 👟'+Math.ceil(tenis):'');
   }
   tremor=Math.max(0,tremor-dt);
   camY+=(capi.position.y*.6-camY)*(1-Math.exp(-dt*6));
@@ -1602,6 +1666,7 @@ const relogio=new THREE.Clock();let t=0;
   skate.visible=false;jato.visible=vivo&&turbo>0;
   const bb=$('bBurst');bb.hidden=!vivo||pausa||burstT<=0||bursts<1;const tb='🚀 Burst x'+bursts;if(bb.textContent!=tb)bb.textContent=tb;
   if(mapa==6)luz.color.set(Math.random()<.04?0x5e5838:0xfffbe0);
+  animarMaos(dt);
   (window.tontura&&tontura(),R.render(cena,cam));
 })();
 
@@ -1685,6 +1750,34 @@ function aplicar(){const c=$('cron');c.style.color=cfg.cor;c.style.fontSize=cfg.
   document.querySelectorAll('.op[data-k] button').forEach(b=>b.className=cfg[b.parentNode.dataset.k]==b.dataset.v?'sel':'');
   try{localStorage.setItem('cron',JSON.stringify(cfg))}catch(e){}}
 document.querySelectorAll('.op[data-k] button').forEach(b=>b.onclick=()=>{cfg[b.parentNode.dataset.k]=b.dataset.v;aplicar()});
+aplicar();
+const PADRAO_CRON={x:'50',y:'2',fz:'100',fx:'50',fy:'50'};
+for(const k in PADRAO_CRON)if(cfg[k]===undefined)cfg[k]=PADRAO_CRON[k];
+let fotoCron='';try{fotoCron=localStorage.getItem('cronFoto')||''}catch(e){}
+function pintarCron(){
+  for(const el of[$('cron'),$('cAmostra')]){const t=el.style;t.color=cfg.cor;t.left=cfg.x+'%';t.top=cfg.y+'%';t.transform=`translate(-${cfg.x}%,-${cfg.y}%)`;
+    t.backgroundImage=fotoCron?`url(${fotoCron})`:'none';t.backgroundSize=cfg.fz+'% auto';t.backgroundPosition=cfg.fx+'% '+cfg.fy+'%'}
+  $('cAmostra').style.fontSize=cfg.tam+'px';
+  document.querySelectorAll('[data-r]').forEach(i=>i.value=cfg[i.dataset.r]);
+  $('cCor').value=cfg.cor;$('cAjuste').hidden=!fotoCron;
+}
+const aplicarBase=aplicar;aplicar=()=>{aplicarBase();pintarCron()};
+document.querySelectorAll('[data-r]').forEach(i=>i.oninput=()=>{cfg[i.dataset.r]=i.value;aplicar()});
+$('cCor').oninput=()=>{cfg.cor=$('cCor').value;aplicar()};
+function fotoDoCron(campo){
+  const arq=campo.files[0];campo.value='';if(!arq)return;
+  const falhou=()=>$('cMsg').textContent='Não consegui abrir essa imagem. Tente JPG ou PNG.';
+  const r=new FileReader();r.onerror=falhou;
+  r.onload=()=>{const i=new Image();i.onerror=falhou;i.onload=()=>{
+    const e=Math.min(1,480/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*e;c.height=i.height*e;c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+    fotoCron=c.toDataURL('image/jpeg',.85);Object.assign(cfg,{fz:'100',fx:'50',fy:'50'});$('cMsg').textContent='';
+    try{localStorage.setItem('cronFoto',fotoCron)}catch(x){$('cMsg').textContent='A foto foi aplicada, mas não deu para salvar neste aparelho.'}
+    aplicar()};i.src=r.result};
+  r.readAsDataURL(arq);
+}
+$('cGal').onclick=()=>$('ciGal').click();$('cArq').onclick=()=>$('ciArq').click();
+$('ciGal').onchange=e=>fotoDoCron(e.target);$('ciArq').onchange=e=>fotoDoCron(e.target);
+$('cTira').onclick=()=>{fotoCron='';try{localStorage.removeItem('cronFoto')}catch(e){}aplicar()};
 aplicar();
 function desenharTeclas(){
   const N={e:'Esquerda',d:'Direita',c:'Pular',b:'Abaixar',pause:'Pausar',tela:'Tela cheia'},R2={' ':'Espaço',arrowleft:'←',arrowright:'→',arrowup:'↑',arrowdown:'↓'};
